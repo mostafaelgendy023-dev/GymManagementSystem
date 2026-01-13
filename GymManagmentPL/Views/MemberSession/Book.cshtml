@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Book Session";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white text-center">
+            <h3><i class="bi bi-calendar-check"></i> Session Booking</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Book" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Member Name</label>
+                    <select name="memberId" class="form-select form-select-lg" asp-items="ViewBag.Members">
+                        <option value="">-- Choose Member --</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Choose Training Session</label>
+                    <select name="sessionId" class="form-select form-select-lg" asp-items="ViewBag.Sessions">
+                        <option value="">-- Choose Session --</option>
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg">Confirm Booking</button>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-light">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
